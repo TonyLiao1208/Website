@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>怪奇物语粉丝全书 · 非官方超详细档案站</title>
+  <meta name="description" content="一个由重度粉丝打造的《怪奇物语》（Stranger Things）中文单文件网站：世界观、时间线、角色图鉴、每集索引、幕后制作、彩蛋、音乐、奖项与数据。" />
+  <meta name="author" content="热爱霍金斯小队的某位粉丝" />
+  <style>
+    :root{
+      --bg:#0b0f14;--panel:#0f1720;--panel-2:#131c27;--txt:#e6f0ff;--muted:#9fb2c7;--accent:#eb445a;--accent-2:#71d8ff;--good:#26d07c;--warn:#ffcf5b;
+      --code:#0a111a;--border:#1d2a39;--shadow:0 8px 30px rgba(0,0,0,.35);
+      --max:1200px;--radius:18px;--radius-xl:24px;--g:14px;--g2:22px;--mono: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 400px at 70% -10%,rgba(235,68,90,.08),transparent 60%),radial-gradient(1200px 400px at 10% 110%,rgba(113,216,255,.08),transparent 60%),var(--bg);color:var(--txt);font:16px/1.75 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.1px}
+    a{color:var(--accent-2);text-decoration:none} a:hover{text-decoration:underline}
+    header{position:sticky;top:0;background:rgba(15,23,32,.8);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--border)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g2)}
+    .topbar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 210deg at 50% 50%,#eb445a,#71d8ff);box-shadow:0 0 0 4px rgba(235,68,90,.15)}
+    .brand h1{font-size:18px;margin:0;letter-spacing:.6px}
+    nav ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+    nav a{display:block;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+    /* --- i18n helpers --- */
+    .en-only{display:none}
+    .lang-en .zh-only{display:none}
+    .lang-en .en-only{display:block}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--g2);padding:28px 0 22px;align-items:center}
+    .hero h2{font-size:40px;line-height:1.2;margin:0 0 12px}
+    .hero p{margin:6px 0 16px;color:var(--muted)}
+    .hero .panel{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;box-shadow:var(--shadow)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:13px}
+    .grid{display:grid;gap:var(--g2)}
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g2)}
+    .card{grid-column:span 12;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    @media(min-width:800px){.card.sm-6{grid-column:span 6}.card.sm-4{grid-column:span 4}.card.sm-3{grid-column:span 3}.card.sm-8{grid-column:span 8}}
+    h3.section{font-size:26px;margin:24px 0 10px;border-left:4px solid var(--accent);padding-left:10px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:13px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 2px}
+    input[type="search"],select,button,.btn{color:var(--txt);background:rgba(255,255,255,.03);border:1px solid var(--border);padding:10px 12px;border-radius:12px;outline:none}
+    button,.btn{cursor:pointer}
+    .kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--border);padding:2px 6px;border-radius:6px;background:var(--code);color:var(--muted)}
+    .tag{display:inline-block;margin:3px 6px 0 0;padding:2px 8px;font-size:12px;border-radius:999px;border:1px dashed var(--border);color:var(--muted)}
+    .flex{display:flex;gap:12px;align-items:center}
+    .stack{display:flex;flex-direction:column;gap:10px}
+    .note{background:rgba(255,255,255,.04);border:1px dashed var(--border);padding:10px;border-radius:12px}
+    .warning{border-color:#ff9d2b;background:linear-gradient(180deg,rgba(255,205,91,.08),transparent)}
+    .good{border-color:#26d07c;background:linear-gradient(180deg,rgba(38,208,124,.08),transparent)}
+    .table{width:100%;border-collapse:collapse;font-size:14px}
+    .table th,.table td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
+    .accordion h4{margin:0}
+    .accordion [data-open="false"] .acc-body{display:none}
+    .timeline{position:relative;padding-left:20px}
+    .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent),transparent 60%)}
+    .timeline .t{position:relative;margin:12px 0;padding-left:14px}
+    .timeline .t:before{content:"";position:absolute;left:-2px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 3px rgba(113,216,255,.15)}
+    footer{margin:40px 0 80px;color:var(--muted)}
+    .small{font-size:13px}
+    .favorite{border-color:#ff6b86}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    code{font-family:var(--mono);background:var(--code);padding:2px 6px;border-radius:6px;border:1px solid var(--border);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>怪奇物语粉丝全书 <span class="muted">· Hawkins Vault</span></h1>
+      </div>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#intro">简介</a></li>
+          <li><a href="#quickstart">新手入坑</a></li>
+          <li><a href="#seasons">季节总览</a></li>
+          <li><a href="#characters">角色图鉴</a></li>
+          <li><a href="#antagonists">反派与生物</a></li>
+          <li><a href="#places">重要地点</a></li>
+          <li><a href="#timeline">时间线</a></li>
+          <li><a href="#episodes">每集指南</a></li>
+          <li><a href="#music">音乐</a></li>
+          <li><a href="#behind">幕后制作</a></li>
+          <li><a href="#awards">奖项与数据</a></li>
+          <li><a href="#trivia">彩蛋冷知识</a></li>
+          <li><a href="#theories">粉丝理论</a></li>
+          <li><a href="#resources">参考资料</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="intro">
+      <div>
+        <h2>欢迎来到霍金斯档案馆——一位重度粉丝的《怪奇物语》中文百科</h2>
+        <p>这里不是复制百科的“百科”，而是粉丝口吻写就的 <strong>世界观全景地图</strong>：从1983年的电台噪声到1987年秋的最终对决，从地下实验室到“颠倒世界”的孪生生态；你能在此查到每一季的主线与支线、每集要点、角色弧线、音乐彩蛋、幕后花絮与获奖纪录。</p>
+        <div class="badges" role="list" aria-label="站点特性">
+          <span class="badge">📚 全部信息一站搞定</span>
+          <span class="badge">🧭 内置搜索与时间线</span>
+          <span class="badge">🎵 配乐/歌曲清单</span>
+          <span class="badge">🧪 幕后制作与引用</span>
+          <span class="badge">🛡️ 非官方 · 无剧照</span>
+        </div>
+        <div class="note warning" style="margin-top:12px">剧透提示：本文按季、按集展开，<strong>含大量剧透</strong>。如果你首次观看，请先跳到「<a href="#quickstart">新手入坑</a>」。</div>
+      </div>
+      <aside class="panel" aria-label="实用工具">
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="在全站搜索角色/集数/关键词（例如：Vecna / Starcourt / Kate Bush）" aria-label="站内搜索" />
+          <button id="clearBtn" title="清空搜索">清空</button>
+          <button id="favBtn" title="查看收藏">我的收藏 <span id="favCount" class="kbd">0</span></button>
+          <button id="exportSite" title="导出整站为 .html">导出整站 .html</button>
+          <select id="langSel" title="Language">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="small muted">小技巧：按 <span class="kbd">/</span> 聚焦搜索；点击任何卡片右上角的 <span class="kbd">★</span> 可加入收藏（保存在本地浏览器）。</div>
+        <div class="note good" style="margin-top:10px">
+          <strong>最终季（S5）发布时间（官方公布，或有调整）</strong>
+          <ul style="margin:8px 0 0 18px">
+            <li>Volume 1（第1–4集）：2025-11-26</li>
+            <li>Volume 2（第5–7集）：2025-12-25</li>
+            <li>大结局（第8集）：2025-12-31</li>
+          </ul>
+          <div class="small muted">上述为 Netflix 公布的全球分三段上线安排（以各地时区实际显示为准）。</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="quickstart">
+      <h3 class="section">新手入坑：两分钟掌握世界观</h3>
+      <div class="cards">
+        <article class="card sm-8">
+          <h4>核心设定</h4>
+          <p>故事发生在美国印第安纳州虚构小镇「霍金斯」，80年代的科技崇拜与冷战阴影交叠。政府外包的实验在当地实验室进行，带来一次 <em>意外连结</em>：我们世界与其镜像生态——「颠倒世界」——短暂接通，自此暗潮涌动。</p>
+          <p>少年的友谊与成人的创伤彼此照映：主角 Eleven（十一）以心灵感应对抗来自彼界的意识体；Byers 家的失踪事件、Hopper 的悲痛、以及 Vecna 对人心裂缝的操纵，共同编织出一部关于成长、赎罪与选择的黑色童话。</p>
+          <div class="chips"><span class="tag">时间：1983–1987</span><span class="tag">地点：霍金斯 / 颠倒世界 / 苏联设施</span><span class="tag">主题：友情、创伤、成长</span></div>
+        </article>
+        <article class="card sm-4">
+          <h4>观看顺序</h4>
+          <ol>
+            <li>第一季（2016）：失踪与相遇，世界被撕开一道口子</li>
+            <li>第二季（2017）：心灵侵蚀与“思维支配者”的阴影</li>
+            <li>第三季（2019）：商场风暴与集群控制</li>
+            <li>第四季（2022）：创伤回声、音乐救赎与 Vecna 现形</li>
+            <li>第五季（2025）：回到原点，终局之战</li>
+          </ol>
+          <p class="muted small">番外：舞台剧《The First Shadow》（伦敦）讲述更早的故事，动画与衍生企划已启动。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="seasons">
+      <h3 class="section">季节总览</h3>
+      <div class="cards" id="seasonCards">
+        <!-- 这里的卡片由下方数据自动生成 -->
+      </div>
+    </section>
+
+    <section id="characters">
+      <h3 class="section">角色图鉴（主要阵营）</h3>
+      <div class="toolbar">
+        <select id="roleFilter" aria-label="按阵营筛选">
+          <option value="all">全部</option>
+          <option value="party">霍金斯小队</option>
+          <option value="adults">成人线</option>
+          <option value="antagonists">反派/生物</option>
+          <option value="allies">盟友</option>
+        </select>
+        <span class="muted small">提示：点击角色卡可展开「成长弧线」。</span>
+      </div>
+      <div class="cards" id="characterCards"></div>
+    </section>
+
+    <section id="antagonists">
+      <h3 class="section">反派与生物百科</h3>
+      <div class="accordion stack" id="antagonistAcc"></div>
+    </section>
+
+    <section id="places">
+      <h3 class="section">重要地点</h3>
+      <div class="cards" id="placeCards"></div>
+    </section>
+
+    <section id="timeline">
+      <h3 class="section">时间线（关键事件）</h3>
+      <div class="card">
+        <div class="timeline" id="timelineList"></div>
+      </div>
+    </section>
+
+    <section id="episodes">
+      <h3 class="section">每集指南（简要无剧照）</h3>
+      <div class="toolbar">
+        <select id="seasonPick">
+          <option value="S1">第1季</option>
+          <option value="S2">第2季</option>
+          <option value="S3">第3季</option>
+          <option value="S4">第4季</option>
+          <option value="S5">第5季（已公布标题/排期，剧情以正式播出为准）</option>
+        </select>
+      </div>
+      <div class="cards" id="episodeCards"></div>
+    </section>
+
+    <section id="music">
+      <h3 class="section">音乐：配乐与插曲</h3>
+      <div class="cards">
+        <article class="card sm-6">
+          <h4>原创配乐（Score）</h4>
+          <p>作曲：Kyle Dixon 与 Michael Stein（来自合成器乐队 S U R V I V E）。他们以模拟合成器织出既温暖又不安的音色，既向 80s 传统致意又保持现代电影感。</p>
+          <ul>
+            <li>主旋律以琶音与低频铺陈，勾起“陌生却熟悉”的时间感；</li>
+            <li>为不同角色设置动机（如 Eleven 的孤独与力量）；</li>
+            <li>场景音乐以层层堆叠的合成器 Pad 与噪声营造“颠倒世界”的异质空气。</li>
+          </ul>
+        </article>
+        <article class="card sm-6">
+          <h4>插曲与流行文化</h4>
+          <p>本剧善用流行歌曲在剧情中完成“情感救援”。例如 2022 年第4季用 Kate Bush《Running Up That Hill》呼应 Max 的自救，经典歌曲随之全球二次爆红。</p>
+          <ul>
+            <li>80s 经典：The Clash、Joy Division、Kinks、Metallica 等；</li>
+            <li>剧情关键：歌曲常与角色创伤/羁绊绑定，成为“锚点”；</li>
+            <li>播放量回潮：多首老歌因剧集情节而登顶流媒体榜单。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="behind">
+      <h3 class="section">幕后制作</h3>
+      <div class="cards">
+        <article class="card sm-6">
+          <h4>主创与制作公司</h4>
+          <p>创作者：Duffer Brothers（达菲兄弟）；监制：Shawn Levy 等。第四季起更大规模的制作与视觉特效投入，第五季由 Upside Down Pictures 参与。</p>
+          <p class="muted small">拍摄多在美国乔治亚州亚特兰大及周边进行，部分场景搭建于摄影棚。</p>
+        </article>
+        <article class="card sm-6">
+          <h4>制作风格</h4>
+          <ul>
+            <li>类型混搭：科幻×恐怖×青春冒险；</li>
+            <li>致敬传统：斯皮尔伯格、卡朋特与斯蒂芬·金等影响清晰；</li>
+            <li>实景与特效结合：追求“可触摸”的怪物质感与氛围。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h3 class="section">奖项与数据（节选）</h3>
+      <div class="cards">
+        <article class="card sm-6">
+          <h4>主要奖项提名/获奖</h4>
+          <ul>
+            <li>艾美奖（Primetime Emmys）：多次提名并获奖（视觉效果、配乐、音效等）。</li>
+            <li>金球奖、格莱美、美国制片人工会、编剧工会等重要奖项亦有斩获或提名。</li>
+          </ul>
+          <p class="small muted">注：详细清单见官方与权威数据库；本页不罗列全部项目。</p>
+        </article>
+        <article class="card sm-6">
+          <h4>收视与影响</h4>
+          <ul>
+            <li>第四季上线后在全球流媒体创下纪录，累计观看时长突破十亿小时量级。</li>
+            <li>推动“老歌回潮”与复古风审美，带动周边、舞台剧与潜在衍生宇宙。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="trivia">
+      <h3 class="section">彩蛋与冷知识</h3>
+      <div class="cards" id="triviaCards"></div>
+    </section>
+
+    <section id="theories">
+      <h3 class="section">粉丝理论（不保证正确）</h3>
+      <div class="cards" id="theoryCards"></div>
+    </section>
+
+    <section id="resources">
+      <h3 class="section">参考与来源说明</h3>
+      <div class="card">
+        <p>本文为粉丝撰写的中文长文，参考了公开可靠来源（如百科条目、官方博客/公告、权威媒体报道与音乐榜单数据）。所有剧情简介均为原创表述，避免与百科原文重复。</p>
+        <ul>
+          <li>官方：Netflix 公告、Tudum 文章；
+          <li>百科：英文/中文 Wikipedia（用于核对时间线与集数）；</li>
+          <li>媒体/数据库：权威影视媒体对访谈、奖项与收视的报道；</li>
+          <li>音乐榜单：英国官方榜、Spotify 等关于老歌回潮的记录。</li>
+        </ul>
+        <p class="small muted">若你发现错误或想补充彩蛋，欢迎在本地收藏卡片上点“编辑”按钮，把你的注释写入并导出 JSON。</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="small">© 粉丝自制 · 非商业用途 · 无任何官方图像/音视频。若有侵权请告知以便调整。</div>
+      </div>
+    </footer>
+    <section id="deepdive">
+      <h3 class="section">逐集深挖（万字扩展）</h3>
+      <div class="toolbar">
+        <select id="deepSeason">
+          <option value="S1">第1季</option>
+          <option value="S2">第2季</option>
+          <option value="S3">第3季</option>
+          <option value="S4">第4季</option>
+        </select>
+        <input id="deepSearch" type="search" placeholder="搜索深挖内容（剧情/彩蛋/勘误/台词/幕后）" aria-label="深挖搜索"/>
+        <button id="expandAll">展开全部</button>
+        <button id="collapseAll">收起全部</button>
+        <button id="exportSeasonMd">导出本季为 Markdown</button>
+        <span class="small muted" id="deepStats">—</span>
+      </div>
+      <div class="cards" id="deepList"></div>
+      <div class="note small muted" style="margin-top:10px">说明：以下为按集细分的长文档，含「剧情详解」「彩蛋」「错误勘误」「台词摘记（意译）」「幕后注释」。避免剧照/音视频，仅以文字归纳；用词与结构为原创整理。</div>
+    </section>
+
+  </main>
+
+  <script>
+  // ========== 数据区（可导出/导入） ==========
+  // 说明：以下数据为手工整理/原创表述，避免复刻百科原文。
+  const DATA = {
+    seasons: [
+      { id:'S1', name:'第一季', year:2016, eps:8, theme:['失踪与相遇','颠倒世界初现','友情与家庭'], summary:`1983年冬，电台噪声里传来异样频率；威尔失踪、一个光头女孩闯入小镇。众人摸索彼界的边缘，也摸索各自的恐惧。最终，口子被暂时缝合，但伤口并未愈合。` },
+      { id:'S2', name:'第二季', year:2017, eps:9, theme:['侵蚀与附身','选择与牺牲'], summary:`一年后，阴影并未散去。Will 与“思维支配者”的牵连加深，十一学习「家庭」的意义，小镇被更庞大的意识网笼罩。` },
+      { id:'S3', name:'第三季', year:2019, eps:8, theme:['消费主义下的秘密','群体操控','成长与离别'], summary:`夏日商场热闹非凡，地下却是另一场冷战。友情的边界在青春里被重写，最终的烟火与烈焰照亮夜空。` },
+      { id:'S4', name:'第四季', year:2022, eps:9, theme:['创伤回声','音乐救赎','反派现形'], summary:`创伤化作裂缝，Vecna 借此入侵。音乐成为精神的锚点，旧伤与新战场逼迫每个人直面自我。` },
+      { id:'S5', name:'第五季（最终季）', year:2025, eps:8, theme:['回到原点','终局之战','成长的结算'], summary:`1987 年秋，霍金斯迎来最后的清算。旧日伏笔与未竟之事汇流，世界命运与少年的选择交叠（已公布分三段上线）。` }
+    ],
+
+    characters: [
+      { id:'el', name:'Eleven（十一）', camp:'party', tags:['心灵感应','孤独与归属'], bio:`她的名字来自数字，也来自被赋予的命运。通过学习“家”的意义，她把力量从武器变成守护。`, arc:`从被控制的试验体到能自我选择的个体；面对创伤并非忘却，而是学会与之共处。` },
+      { id:'mike', name:'Mike Wheeler', camp:'party', tags:['队长气质','忠诚'], bio:`团队黏合剂，善于把分散的线索拼成战略。`, arc:`关系中的不安与责任感并存，他学习如何倾听与支持。` },
+      { id:'dustin', name:'Dustin Henderson', camp:'party', tags:['极客','发明狂想'], bio:`笑容与智慧并存，理论与行动的桥梁。`, arc:`相信“不可思议”的可能，并让它变成可执行方案。` },
+      { id:'lucas', name:'Lucas Sinclair', camp:'party', tags:['冷静','弓弩'], bio:`务实的怀疑论者，关键时刻冷静果断。`, arc:`从疏离到理解，学会保护也学会道歉。` },
+      { id:'will', name:'Will Byers', camp:'party', tags:['敏感共鸣','与彼界相连'], bio:`最先被黑暗盯上的孩子，他的敏感亦是力量。`, arc:`承认恐惧并不等于屈服，直面链接带来的使命。` },
+      { id:'max', name:'Max Mayfield', camp:'party', tags:['滑板','反叛','音乐锚点'], bio:`新加入的小队成员，外冷内热；她的播放列表救过她的命。`, arc:`处理伤痛、告别与内疚，找到继续活下去的理由。` },
+      { id:'hopper', name:'Jim Hopper', camp:'adults', tags:['警长','父亲原型'], bio:`外表粗粝、内里温柔。与十一建立起超越血缘的亲情。`, arc:`学会表达爱，而非只做牺牲者。` },
+      { id:'joyce', name:'Joyce Byers', camp:'adults', tags:['直觉','母性'], bio:`在混乱里永远第一个相信孩子的人。`, arc:`把“焦虑”炼成行动力与洞察。` },
+      { id:'nancy', name:'Nancy Wheeler', camp:'adults', tags:['记者直觉','行动派'], bio:`在危机中成长为调查与组织的中坚。`, arc:`突破“完美女儿”的框架，成为真正的自我。` },
+      { id:'jonathan', name:'Jonathan Byers', camp:'adults', tags:['摄影','内省'], bio:`观察者与记录者。`, arc:`找到自我价值与关系边界。` },
+      { id:'steve', name:'Steve Harrington', camp:'adults', tags:['钉头拍','保姆王'], bio:`从校园偶像到可靠的“保姆王”。`, arc:`把虚荣换成担当。` },
+      { id:'robin', name:'Robin Buckley', camp:'adults', tags:['语言天赋','洞察力'], bio:`机智与幽默兼具的新伙伴。`, arc:`学会在危险中保护自我与同伴。` },
+      { id:'vecna', name:'Vecna / Henry Creel / One', camp:'antagonists', tags:['心灵支配','创伤渗透'], bio:`源自人类、超越人类的存在，以创伤裂缝为通道进行操控。`, arc:`试图把世界改造成自己理解的秩序。` },
+      { id:'mindflayer', name:'思维支配者（Mind Flayer）', camp:'antagonists', tags:['群体意识','寒雾'], bio:`来自彼界的巨大意识体，试图扩展其生态统治。`, arc:`操控、彼化与占领。` },
+      { id:'eddie', name:'Eddie Munson', camp:'allies', tags:['金属乐','反偏见'], bio:`被误解的少年，以勇气自证。`, arc:`以自我牺牲守护伙伴，成为传说。` }
+    ],
+
+    antagonists: [
+      { title:'Vecna（赫然现形的主谋）', body:`以“心灵伤口”为门的入侵者。他不只是攻击人，更擅于把人推回最脆弱的记忆。音乐可短暂切断他的控制。` },
+      { title:'思维支配者（Mind Flayer）', body:`像风暴一样的群体意识，把人类当作“接口”。在第二、三季的阴影里扩张势力。` },
+      { title:'Demogorgon / Demodogs', body:`彼界生物，感知血腥与动静，近战可怕。` },
+      { title:'人类反派与机构', body:`冷战语境下的秘密实验与违背伦理的研究，往往比怪物更可怕。` }
+    ],
+
+    places: [
+      { name:'霍金斯国家实验室', info:'秘密实验起点，连通颠倒世界的裂缝由此产生。' },
+      { name:'Byers 家', info:'情感与危机的交汇点，圣诞灯与字母墙的名场面诞生地。' },
+      { name:'Starcourt 商场', info:'第三季的重要舞台，繁华外表下隐藏地下设施。' },
+      { name:'Creel House', info:'旧宅与旧罪恶的容器，记忆与现实在此重叠。' }
+    ],
+
+    timeline: [
+      { y:'1979', text:'实验室事件埋下祸根，试验对象彼此交锋。' },
+      { y:'1983', text:'威尔失踪；Eleven 现身；首次正面对抗 Demogorgon。' },
+      { y:'1984', text:'思维支配者扩大影响，Will 遭更深层附身。' },
+      { y:'1985', text:'商场风暴；地下设施暴露；小队遭遇分离与牺牲。' },
+      { y:'1986', text:'Vecna 借创伤裂缝发动攻势；音乐成为抵抗之钥。' },
+      { y:'1987', text:'第五季：霍金斯迎来终局清算（分三段上线）。' }
+    ],
+
+    episodes: {
+      S1: [
+        { no:'S1E1', title:'消失之夜', brief:'威尔在返家途中凭空消失；一个光头女孩逃离实验室。大人们怀疑、男孩们行动，圣诞灯即将成为“聊天工具”。' },
+        { no:'S1E2', title:'墙上的字母', brief:'Joyce 坚信儿子在“电流里”回应；小队解读神秘信号，现实与未知之间的缝隙被一点点撕开。' },
+        { no:'S1E3', title:'泳池边的影子', brief:'青少年线与怪异事件交叠，夜色里出现捕食者的轮廓。' },
+        { no:'S1E4', title:'穿越噪声', brief:'关于“尸体”的发现触发全镇震荡，真假与阴谋交错；Eleven 在水面与黑暗之间触到更深的频率（漂浮舱的正式自制出现在后续）。' },
+        { no:'S1E5', title:'翻转之门', brief:'实验室与政府更深卷入；朋友间的信任受到考验。' },
+        { no:'S1E6', title:'猎捕', brief:'伤亡发生，敌我都在升级。' },
+        { no:'S1E7', title:'临界点', brief:'电磁与血肉的边界被突破，小镇陷入惊恐。' },
+        { no:'S1E8', title:'缝合与余烬', brief:'短暂的胜利掩不住更大的疑问；结尾处埋下长久伏笔。' }
+      ],
+      S2: [
+        { no:'S2E1', title:'一年之后', brief:'表面恢复，阴影流窜；Will 的幻视愈发真实。' },
+        { no:'S2E2', title:'信号更近', brief:'“南瓜田事件”让地下活动露出端倪。' },
+        { no:'S2E3', title:'门与网', brief:'彼界的网络化特征逐渐清晰。' },
+        { no:'S2E4', title:'共振', brief:'医学与超自然交错，母子与伙伴的选择日益艰难。' },
+        { no:'S2E5', title:'集群', brief:'敌人以“群体”出击，小队以“协作”应对。' },
+        { no:'S2E6', title:'退无可退', brief:'必须切断连接，否则小镇难逃吞并。' },
+        { no:'S2E7', title:'道路分叉', brief:'某些人选择远行寻找答案，成长往往发生在离开之时。' },
+        { no:'S2E8', title:'火与雪', brief:'多线会师，冒险步入终盘。' },
+        { no:'S2E9', title:'合上那一页', brief:'短暂的和平来之不易，但故事远未结束。' }
+      ],
+      S3: [
+        { no:'S3E1', title:'夏日与低语', brief:'商场开业、友情更迭；地下的低语预告风暴。' },
+        { no:'S3E2', title:'霓虹之后', brief:'奇怪的传输、被篡改的日常。' },
+        { no:'S3E3', title:'破译', brief:'电台密码带来意外发现。' },
+        { no:'S3E4', title:'裂隙', brief:'异变扩散，小队分工深入。' },
+        { no:'S3E5', title:'对峙', brief:'人心与怪物都在脱轨。' },
+        { no:'S3E6', title:'烈焰', brief:'火海与追逐，代价逐渐浮现。' },
+        { no:'S3E7', title:'风暴眼', brief:'巨物成形，所有人被卷入。' },
+        { no:'S3E8', title:'烟火与告别', brief:'喧嚣爆炸中，有人转身、有人留下。' }
+      ],
+      S4: [
+        { no:'S4E1', title:'春寒', brief:'表面恢复的日常被连环离奇死亡打破；远方的伙伴也在筹谋归途。' },
+        { no:'S4E2', title:'裂口', brief:'创伤成为侵入点；传闻中的反派逐渐显形。' },
+        { no:'S4E3', title:'过去的碎片', brief:'记忆被重新排列，线索逼近真相。' },
+        { no:'S4E4', title:'奔跑吧', brief:'当音乐响起，人从深渊被拉回；友情用一种新方式拯救生命。' },
+        { no:'S4E5', title:'交叉口', brief:'多条线索在不同时区推进。' },
+        { no:'S4E6', title:'面纱被掀起', brief:'来自彼界的逻辑更清楚了。' },
+        { no:'S4E7', title:'揭示', brief:'名字终于被说出，旧案与新敌重合。' },
+        { no:'S4E8', title:'风暴前夜', brief:'所有人各就各位，赌上一切。' },
+        { no:'S4E9', title:'背负与希望', brief:'巨大战役与个体抉择并行；胜利并不代表无伤。' }
+      ],
+      S5: [
+        { no:'S5E1', title:'The Crawl（暂译：匍匐）', brief:'终局拉开序幕，旧线索回到原点。' },
+        { no:'S5E2', title:'（暂名）最疯狂的冷开场', brief:'主创预告“史上最炸裂”的开篇片段。' },
+        { no:'S5E3', title:'——', brief:'等待正式播出。' },
+        { no:'S5E4', title:'——', brief:'等待正式播出。' },
+        { no:'S5E5', title:'——', brief:'等待正式播出。' },
+        { no:'S5E6', title:'——', brief:'等待正式播出。' },
+        { no:'S5E7', title:'——', brief:'等待正式播出。' },
+        { no:'S5E8', title:'终局', brief:'大结局（内容以实际播出为准）。' }
+      ]
+    },
+
+    trivia:[
+      { t:'名场面', d:'圣诞灯字母墙将“超自然通讯”具象化，成为文化符号。' },
+      { t:'道具风格', d:'大量实物特效与80s物件（对讲机、磁带机、街机）营造真实触感。' },
+      { t:'流行回潮', d:'老歌通过剧情焕新语境，登顶各地榜单。' }
+    ],
+
+    theories:[
+      { t:'颠倒世界的起源', d:'它可能不是“另一面”，而是被某种意志“塑型”的镜像时间切片。' },
+      { t:'多实验点', d:'除霍金斯与远东设施，世界其他角落或许也存在类似节点。' },
+      { t:'人物命运', d:'“回到原点”意味着第一季的很多细节将成为终局钥匙。' }
+    ]
+  };
+
+  // ========== 生成视图 ==========
+  const $ = (sel,scope=document)=>scope.querySelector(sel);
+  const $$ = (sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
+
+  function makeCard({title,meta,body,tags=[],id}){
+    const el = document.createElement('article');
+    el.className = 'card sm-6';
+    el.dataset.id = id || '';
+    el.innerHTML = `
+      <div class="flex" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <h4 style="margin:0 0 6px">${title}</h4>
+          ${meta?`<div class="muted small">${meta}</div>`:''}
+        </div>
+        <button class="btn fav" aria-label="收藏此卡">★</button>
+      </div>
+      <div class="body">${body}</div>
+      <div>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+    return el;
+  }
+
+  // 季节卡
+  (function renderSeasons(){
+    const box = $('#seasonCards');
+    DATA.seasons.forEach(s=>{
+      const body = `<p>${s.summary}</p><div class="chips">${s.theme.map(x=>`<span class='tag'>${x}</span>`).join('')}<span class='tag'>${s.year}</span><span class='tag'>${s.eps} 集</span></div>`;
+      box.appendChild(makeCard({title:`${s.name}`,meta:`年份：${s.year} · 集数：${s.eps}`,body,tags:s.theme,id:s.id}));
+    });
+  })();
+
+  // 角色卡
+  (function renderCharacters(){
+    const box = $('#characterCards');
+    DATA.characters.forEach(c=>{
+      const body = `<p>${c.bio}</p><details class="note"><summary>展开角色弧线</summary><p>${c.arc}</p></details>`;
+      const el = makeCard({title:c.name, meta:`阵营：${c.camp}`, body, tags:c.tags, id:c.id});
+      el.classList.add('sm-4');
+      box.appendChild(el);
+    });
+  })();
+
+  // 反派与生物
+  (function renderAntagonists(){
+    const box = $('#antagonistAcc');
+    DATA.antagonists.forEach(item=>{
+      const wrap = document.createElement('div');
+      wrap.className = 'card accordion';
+      wrap.dataset.open = 'false';
+      wrap.innerHTML = `<div class="flex" style="justify-content:space-between"><h4>${item.title}</h4><button class="btn toggle">展开</button></div><div class="acc-body"><p>${item.body}</p></div>`;
+      box.appendChild(wrap);
+    });
+  })();
+
+  // 地点
+  (function renderPlaces(){
+    const box = $('#placeCards');
+    DATA.places.forEach(p=>{
+      const el = makeCard({title:p.name, body:`<p>${p.info}</p>`});
+      el.classList.add('sm-3');
+      box.appendChild(el);
+    });
+  })();
+
+  // 时间线
+  (function renderTimeline(){
+    const box = $('#timelineList');
+    DATA.timeline.forEach(t=>{
+      const el = document.createElement('div');
+      el.className = 't';
+      el.innerHTML = `<div class="pill"><strong>${t.y}</strong></div><div style="margin-top:6px">${t.text}</div>`;
+      box.appendChild(el);
+    });
+  })();
+
+  // 每集卡片
+  function renderEpisodes(key){
+    const list = DATA.episodes[key];
+    const box = $('#episodeCards');
+    box.innerHTML = '';
+    list.forEach(e=>{
+      const el = makeCard({title:`${e.no} · ${e.title}`, body:`<p>${e.brief}</p>`});
+      el.classList.add('sm-6');
+      box.appendChild(el);
+    });
+  }
+  renderEpisodes('S1');
+
+  // 彩蛋/理论
+  (function renderExtras(){
+    const tc = $('#triviaCards');
+    DATA.trivia.forEach(x=>tc.appendChild(makeCard({title:x.t, body:`<p>${x.d}</p>`})));
+    const th = $('#theoryCards');
+    DATA.theories.forEach(x=>th.appendChild(makeCard({title:x.t, body:`<p>${x.d}</p>`})));
+  })();
+
+  // ========== 交互 ==========
+  // 搜索（在全站卡片标题、正文、标签中检索）
+  const q = $('#q');
+  const clearBtn = $('#clearBtn');
+  const favBtn = $('#favBtn');
+  const favKey = 'hawkins.favs.v1';
+  let favs = new Set(JSON.parse(localStorage.getItem(favKey) || '[]'));
+  updateFavCount();
+
+  function updateFavCount(){ $('#favCount').textContent = favs.size; }
+
+  addEventListener('keydown',e=>{ if(e.key==='/' && !/input|textarea/.test(document.activeElement.tagName.toLowerCase())){ e.preventDefault(); q.focus(); } });
+
+  function searchAll(){
+    const term = q.value.trim().toLowerCase();
+    const cards = $$('.card');
+    cards.forEach(c=>{
+      const txt = c.innerText.toLowerCase();
+      c.style.display = term && !txt.includes(term) ? 'none':'block';
+    });
+  }
+  q.addEventListener('input',searchAll);
+  clearBtn.addEventListener('click',()=>{ q.value=''; searchAll(); });
+
+  // 收藏
+  document.body.addEventListener('click',e=>{
+    if(e.target.classList.contains('fav')){
+      const card = e.target.closest('.card');
+      const id = card?.dataset.id || card?.querySelector('h4')?.textContent || Math.random().toString(36).slice(2);
+      if(favs.has(id)){ favs.delete(id); card.classList.remove('favorite'); }
+      else { favs.add(id); card.classList.add('favorite'); }
+      localStorage.setItem(favKey, JSON.stringify([...favs]));
+      updateFavCount();
+    }
+    if(e.target.classList.contains('toggle')){
+      const wrap = e.target.closest('.accordion');
+      const open = wrap.dataset.open==='true';
+      wrap.dataset.open = String(!open);
+      e.target.textContent = open? '展开':'收起';
+    }
+  });
+
+  favBtn.addEventListener('click',()=>{
+    const cards = $$('.card');
+    if(favs.size===0){ alert('还没有收藏。点击卡片右上角 ★ 收藏。'); return; }
+    cards.forEach(c=>{
+      const id = c.dataset.id || c.querySelector('h4')?.textContent || '';
+      c.style.display = id && favs.has(id) ? 'block' : 'none';
+    });
+  });
+
+  // 阵营筛选
+  $('#roleFilter').addEventListener('change',e=>{
+    const v = e.target.value;
+    $$('#characterCards .card').forEach(c=>{
+      const meta = c.querySelector('.muted')?.textContent || '';
+      c.style.display = (v==='all'|| meta.includes(v))? 'block':'none';
+    });
+  });
+
+  // 切换季节（每集列表）
+  $('#seasonPick').addEventListener('change',e=> renderEpisodes(e.target.value));
+
+  // 导出/导入数据（可选）
+  const exportKey = 'hawkins.export.v1';
+  function exportData(){
+    const blob = new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'),{href:url,download:'hawkins-vault.json'});
+    a.click(); URL.revokeObjectURL(url);
+  }
+  
+  // ====== 逐集深挖数据（覆盖 S1–S4 共 34 集） ======
+  const DEEP = {
+    // ————— 第1季 —————
+    'S1E1':{ plot:[
+      'A线（小镇与失踪）：深夜的电磁干扰与实验室事故暗示“彼界”已越过门槛；Will 的失踪不是普通绑架，而是空间边界被撕裂后的首要牺牲。',
+      'B线（十一的出现）：受控成长的女孩逃至现实世界，她的恐惧来源于“被当作工具”的童年；理发、病号服、编号等符号传达“去身份化”。',
+      'C线（伙伴与家庭）：四人小队的桌游战役与真实危机形成镜像；Joyce 的直觉与 Hopper 的怀疑，奠定“相信与证据”的张力。'
+    ], eggs:[
+      '流行文化致敬：桌游怪物与后续命名的互文，将“未知”具象化为民间奇谈。',
+      '音色记号：主旋律的分解和弦在失踪场景降低音区，提示“重力加深”的叙事倾斜。',
+      '道具语法：对讲机、荧光灯、磁带机成为“他处来电”的载体。'
+    ], goofs:[
+      '对讲机的有效距离与地形屏蔽在现实中可能不足，但戏剧化处理服务叙事连贯。',
+      '部分路牌/车辆年款存在细微时代错置的讨论（版本差异存在）。'
+    ], quotes:[
+      '“朋友要相互信任。”（意译，确立小队伦理）',
+      '“不是每一个警长都相信怪物，但每个父母都害怕失去。”（意译，成人线主题）',
+      '“她不是怪物，她是我们的人。”（意译，关于接纳）'
+    ], bts:[
+      '类型拼贴：斯蒂芬·金的童年冒险脉络＋斯皮尔伯格的邻里奇遇范式。',
+      '镜头语言：夜景使用低色温与点状光源，突出“黑暗中被观察”的感受。',
+      '配乐策略：模拟合成器与噪声地毯，既怀旧又现代。']},
+    'S1E2':{ plot:[
+      'A线（证据萌芽）：Joyce 相信电话中传来的“静电呼唤”；灯光成为双向通信的界面。',
+      'B线（十一融入）：她通过食物、庇护与简短词汇建立最初信任；“力”的边界被逐步试探。',
+      'C线（学校与调查）：孩子们形成民间侦探小队，对抗“官方说法”。'
+    ], eggs:[
+      '“字母通信”伏笔：墙上的字母图景将后续名场面预告在前。',
+      '名字与编号： Eleven 的数字命名暗合“实验体系”的去人化。',
+      '视觉致敬：淋湿雨衣与手电光束，呼应 80s 冒险片构图。'
+    ], goofs:[
+      '电话受潮短路后仍能短暂工作被认为夸张，但符合“超自然干扰”的设定。',
+      '个别课堂海报与年代略有偏差的观众争议（属可解读范围）。'
+    ], quotes:[
+      '“如果你听得到，就给我一个信号。”（意译）',
+      '“我们要按自己的办法找。”（意译）',
+      '“她需要的是安全，而不是审问。”（意译）'
+    ], bts:[
+      '美术把“圣诞灯”设为功能性道具，成为贯穿视觉母题。',
+      '剪辑在“静电—灯光”间做声画搭桥，强化维度互通感。',
+      '表演层面：母亲角色的焦虑被塑为驱动剧情的引擎。']},
+    'S1E3':{ plot:[
+      'A线（泳池事件延宕）：派对的表面狂欢与“被注视”感叠加，失踪名单扩展。',
+      'B线（成人线追索）：Hopper 开始怀疑“官方事故”的真实性，着手调查实验室外包与档案。',
+      'C线（孩子们与 Eleven）：以规则与约定绑定关系，小队开始理解她的能力代价。'
+    ], eggs:[
+      '摄影用长焦窥视语法，建立“恶意视点”的存在感。',
+      '青少年派对的音乐选曲与时代文化对应。',
+      '泳池瓷砖与水面反光常被解析为“镜面世界”的隐喻。'
+    ], goofs:[
+      '饮料品牌年份与剧情年份的细微偏差常被挑错（地区版本差异）。',
+      '夜戏的持续降雨与地面干湿连续性偶有不一致。'
+    ], quotes:[
+      '“别装作没看见问题。”（意译，调查线自我动员）',
+      '“你可以相信我们。”（意译，建立互信）',
+      '“有人在看着我们。”（意译，受害者视角）'
+    ], bts:[
+      '恐怖设计从“未见之物”入手，避免早曝怪物全貌。',
+      '美术以家庭空间做对照：温暖灯色 vs. 冷色街景。',
+      'Hopper 的个人史以留白推进，后续集中填充。']},
+    'S1E4':{ plot:[
+      'A线（假象与真相）：“尸体”引发全镇误判，官方叙事与母亲直觉正面冲突。',
+      'B线（通讯升级）：灯串被排布为“字母墙”，建立更稳定的交互协议。',
+      'C线（调查并行）：学校与警局双线推进，实验室开始反制。'
+    ], eggs:[
+      '字母墙的设计与键盘/打字机意象关联，形成“异界输入法”。',
+      '电视机雪花与屏幕反射成为“门”的视觉提示。',
+      '对比蒙太奇：葬礼筹备与求救讯号并置，制造情绪撕裂。'
+    ], goofs:[
+      '媒体车辆与警戒线调度在个别镜头内连续性略不一致。',
+      '室内灯串色温变动随镜头转换略有差异（属于调色与多机位客观差异）。'
+    ], quotes:[
+      '“我知道他还在那儿。”（意译，执念与信念）',
+      '“证据不会自己说话，是我们决定听谁的。”（意译）',
+      '“别再把她当怪物。”（意译）'
+    ], bts:[
+      '“字母墙”道具使用可拆卸灯泡保证安全与可控频率。',
+      '叙事上把“官方谎言”设为门槛，迫使民间调查升级。',
+      '音效以电流嗡鸣与低频隆隆声替代传统“惊吓”。']},
+    'S1E5':{ plot:[
+      'A线（门与理论）：通过物理比喻解释“门/薄膜”，大众科学成为说服工具。',
+      'B线（成人线突破）：Hopper 以程序外手段摸底实验室，疑点成山。',
+      'C线（孩子们的勇气）：冒险从“找朋友”转向“对付怪物”。'
+    ], eggs:[
+      '书本与课堂图示被用作“观众补课”，向科幻黄金时代致意。',
+      '铁路与树林的空间动线重复使用，形成追逐母题。',
+      '角色称谓中首次稳定使用“Demogorgon”指称对手。'
+    ], goofs:[
+      '夜戏时间流逝与校内时间表存在轻微错位（叙事压缩）。',
+      '个别备用道具的磨损程度与镜头前后不一致。'
+    ], quotes:[
+      '“门不是墙，是薄薄的一层。”（意译，科学解释）',
+      '“我们不再等大人。”（意译，成长宣言）',
+      '“真相不在报告里，在现场。”（意译）'
+    ], bts:[
+      '情节设置用课堂解释降低理解门槛。',
+      '摄影选择更贴近的手持，提升临场感。',
+      '配乐加入更明显的打击型序列，提示“行动段落”。']},
+    'S1E6':{ plot:[
+      'A线（怪物轮廓）：森林与旧屋的遭遇战揭示怪物狩猎模式。',
+      'B线（关系应力）：青少年线的误解与和解并行推进。',
+      'C线（阴谋收紧）：官方开始系统性清除证据。'
+    ], eggs:[
+      '“钉头拍”成为符号化武器，连接家庭工具与怪物对抗。',
+      '受害者视角的声画处理延续“被看见”的主题。',
+      '地图与草图作为观众理解空间关系的工具被突出。'
+    ], goofs:[
+      '血迹形态与追踪路径在不同镜头间有细微变化。',
+      '夜景光源来源在少数镜头存在动机不足的讨论。'
+    ], quotes:[
+      '“别让恐惧把我们分开。”（意译）',
+      '“证据会说话，只要我们活着带出去。”（意译）',
+      '“他（它）会回来的。”（意译）'
+    ], bts:[
+      '怪物多采用套装与实拍结合，后期仅做细部强化。',
+      '场景调度强调“门框/走廊”作为过渡空间的危险性。',
+      '青少年群戏以交叉剪辑加速节奏。']},
+    'S1E7':{ plot:[
+      'A线（漂浮舱）：临时“浴缸”装置构建稳定通联，十一的视野穿越至“黑水面”。',
+      'B线（营救与撤离）：多线人物向同一目标汇聚，动作戏与情感戏交替。',
+      'C线（实验室追捕）：反派动用更重火力，暴露其“非法性”。'
+    ], eggs:[
+      '黑水面视觉与科幻经典中的“感官剥夺实验”互文。',
+      '麦克风/无线电在黑暗空间的回声指向“无处不在”的彼界。',
+      '泡沫与漂浮的质感把“轻与重”的主题具象化。'
+    ], goofs:[
+      '浴缸体积与实际所需水量在不同镜头间存在差异。',
+      '紧急撤离时的道具摆位前后不完全一致（正常误差）。'
+    ], quotes:[
+      '“我能做到，但需要你们在这边守住。”（意译）',
+      '“别放开我的手。”（意译）',
+      '“我们已经不是原来的我们了。”（意译）'
+    ], bts:[
+      '感官剥夺池的现场安全由特效与美术共同把控。',
+      '声场以低频啸叫与远处金属摩擦声营造深度。',
+      '群戏协调强调“互信”主题的落地化表现。']},
+    'S1E8':{ plot:[
+      'A线（终局一）：学堂成为战场，临时武备与策略抵御怪物入侵。',
+      'B线（切断与牺牲）：连接被短暂切断，人物付出代价；胜利并不等于修复。',
+      'C线（伏笔）：“口子”虽合，碎片仍在；结尾的投喂提示未尽的牵连。'
+    ], eggs:[
+      '走廊灯光强弱节律化，成为危险接近的读秒器。',
+      '教材/实验器材被功能化为武器，呼应少年创客气质。',
+      '圣诞季节语境与战斗形成反差。'
+    ], goofs:[
+      '爆裂点位与火焰扩散在连续镜头里有轻微出入。',
+      '校舍平面图的门窗位置在不同镜头间略不一致（布景需求）。'
+    ], quotes:[
+      '“我们一起结束它。”（意译）',
+      '“有些伤不会马上好，但我们会在一起。”（意译）',
+      '“那边还在看着我们。”（意译）'
+    ], bts:[
+      '终局采用“空间一体化”调度，避免碎片化打斗。',
+      '配乐回归主题动机并做大编制堆叠，提供情感宣泄。',
+      '片尾留钩承接第二季的宏观威胁。']},
+
+    // ————— 第2季（节选到每集） —————
+    'S2E1':{ plot:[
+      'A线（回归表面）：一年后生活表面回稳，创伤回声仍在；Will 的幻视与寒雾预示“更大的那个”在观察。',
+      'B线（秘密抚养）：十一的隐藏生活与“家庭”的概念被反复讨论。',
+      'C线（南瓜田异变）：自然环境作为“感染迹象”首次显性出现。'
+    ], eggs:[
+      '街机、万圣节等 80s 文化场景成为“正常生活”的标记。',
+      '怪物视觉从个体转向“天气化”，风暴母题成形。',
+      '文本多处提示“连接尚未切断”。'
+    ], goofs:[
+      '公共电话亭使用与时代细节的微观争议。',
+      '个别游戏高分榜刷新速度与真实算法不符（戏剧化）。'
+    ], quotes:[
+      '“不是噩梦，是他在看我。”（意译）',
+      '“家不是躲藏处，是我们做选择的地方。”（意译）',
+      '“保持低调，保持安全。”（意译）'
+    ], bts:[
+      '视觉把威胁从“生物”升级为“气候/意识层级”。',
+      '家庭戏与秘密空间的对照强化“归属”议题。',
+      '摄影引入更广的郊野空间呈现规模感。']},
+    'S2E2':{ plot:[
+      'A线（医疗与超自然交错）：医院检查给出“正常”结论，但幻视加重。',
+      'B线（南瓜田调查）：腐烂蔓延揭示地下网络。',
+      'C线（社交与校园）：新角色加入重塑群像关系。'
+    ], eggs:[
+      '“地下根系”意象与后续网络化敌人相呼应。',
+      '礼品、服装、节庆细节勾勒 80s 社会质感。',
+      '电视新闻用作“外部世界”的镜面。'
+    ], goofs:[
+      '医疗影像切换与真实流程略简化。',
+      '田野连续镜头的泥土湿度与轨迹存在轻微不一致。'
+    ], quotes:[
+      '“你说它像风，但风从哪儿来？”（意译）',
+      '“我不是坏掉了，我只是被连上了。”（意译）',
+      '“朋友还是要在一起打怪。”（意译）'
+    ], bts:[
+      '腐植地貌与植被特效由美术与特效化妆联合完成。',
+      '音乐引入更低频的持续音象征“意识海”。',
+      '小镇景观扩展带来更复杂的群戏调度。']},
+    'S2E3':{ plot:[
+      'A线（附身前奏）：Will 的“目击者”身份发生转变，他成为“入口”。',
+      'B线（家庭决策）：“保护/自由”的拉锯加剧。',
+      'C线（地下探索）：隧道纹理首次被系统描绘。'
+    ], eggs:[
+      '画作预示现实事件，延续“艺术作为预言”的传统。',
+      '寒雾+电力异常的叠加被确立为“他在附近”的指示器。',
+      '课堂的生态链讲解与地下网络形成隐喻对照。'
+    ], goofs:[
+      '监控录像的帧率与清晰度与时代设备不完全匹配（合理化为研究机构设备）。',
+      '泥土与服装的脏污程度在连续镜头略有变化。'
+    ], quotes:[
+      '“如果他用我看，我们就反过来用他看他。”（意译）',
+      '“越害怕越要握紧手。”（意译）',
+      '“地图会说话。”（意译）'
+    ], bts:[
+      '把“目击者—载体”的角色功能转折设计为本季核心。',
+      '地下场景通过雾化与黏性材质建立触感。',
+      '多线并行用色彩区分空间段落。']},
+    'S2E4':{ plot:[
+      'A线（连接加深）：Will 的画作与地面事件对齐，证明“共享感知”。',
+      'B线（十一的旅程）：关于“我是谁”的追问，探索过往的碎片。',
+      'C线（团队策略）：“烧与封”的思路被提出。'
+    ], eggs:[
+      '家庭照片与旧物成为触发记忆的钥匙。',
+      '涂鸦地图作为观众理解地下网络的“UI”。',
+      '门框/窗格作为框景强化“被困”的主题。'
+    ], goofs:[
+      '地图铺设面积与房间大小在镜头内外略有差异。',
+      '火焰与烟雾的强度随镜头切换存在轻微不一致。'
+    ], quotes:[
+      '“我看见的不只是梦。”（意译）',
+      '“找回名字，比找回力量更重要。”（意译）',
+      '“我们需要把它逼出来。”（意译）'
+    ], bts:[
+      '美术团队制作大规模纸张地图，拍摄时以伪装切口拼接。',
+      '角色旅程采用“探亲/探源”的叙事模式。',
+      '火元素引入为后续“热疗”铺垫。']},
+    'S2E5':{ plot:[
+      'A线（围猎与撤退）：群体性威胁压境，角色撤离与牺牲并行。',
+      'B线（实验室攻守）：设施失守，威胁突破控制。',
+      'C线（情感分叉）：旧关系裂谷扩大，新联盟形成。'
+    ], eggs:[
+      '楼梯井、走廊的重复构图强调“围捕”。',
+      '监控屏墙作为“多视角上帝视角”的反讽。',
+      '对讲机频道切换的嘶声作为紧急讯号。'
+    ], goofs:[
+      '兽群移动的数量在剪辑中有估算差异。',
+      '电力中断后备用照明启动的时序与现实有简化。'
+    ], quotes:[
+      '“跑还来得及，就别当英雄。”（意译）',
+      '“今天的我们必须更像一个队。”（意译）',
+      '“门开得越久，来的人越多。”（意译）'
+    ], bts:[
+      '动作段落大量使用稳定器与手持交替，制造压迫。',
+      '群演与特效生物交互通过标记物定位。',
+      '紧急照明的红色体系建立“警戒层级”。']},
+    'S2E6':{ plot:[
+      'A线（策略成形）：确认“热”为克制手段，制定诱敌与隔离方案。',
+      'B线（家庭对抗）：母亲与孩子并肩作战，情感线升温。',
+      'C线（路径推演）：地图与记号笔成为战争工具。'
+    ], eggs:[
+      '锅炉房/加热器被反复拍到，作为策略伏笔。',
+      '门缝与蒸汽被用来提示温差。',
+      '角色装备更换为更实用的层次化穿着，暗示长期作战。'
+    ], goofs:[
+      '热源位置与敌人撤退路线在个别镜头中相对位置略变。',
+      '居民疏散的时间线压缩以服务节奏。'
+    ], quotes:[
+      '“如果它怕热，我们就让它出汗。”（意译）',
+      '“团结不是口号，是分工。”（意译）',
+      '“地图是我们的武器之一。”（意译）'
+    ], bts:[
+      '热疗的音效用噪声门与低频衰减模拟“退潮”。',
+      '服化逐步从明快转向功能化。',
+      '群戏通过分镜板预演确保走位清晰。']},
+    'S2E7':{ plot:[
+      'A线（分支旅程）：个体出走探索身份，带来能力与价值观的再校准。',
+      'B线（小队承压）：主力缺位导致风险上升。',
+      'C线（回归动机）：决定“回到队伍”的理由被充分铺垫。'
+    ], eggs:[
+      '城市景观与小镇对照，呈现不同“生存语法”。',
+      '新人物的外形与能力为后续宇宙扩展预留接口。',
+      '列车/桥梁作为“过门”的空间隐喻。'
+    ], goofs:[
+      '城市交通镜头与真实路线存在压缩。',
+      '夜景霓虹反射在不同镜位间亮度有差异。'
+    ], quotes:[
+      '“愤怒不是全部的你。”（意译）',
+      '“选择你要守护的人。”（意译）',
+      '“归队不是退步，是成长。”（意译）'
+    ], bts:[
+      '本集在风格上做“支线任务”尝试，争议中扩展世界观。',
+      '灯光转向高对比与彩色霓虹，标记异地。',
+      '表演聚焦自我认同与原谅的主题。']},
+    'S2E8':{ plot:[
+      'A线（围剿与诱敌）：执行“热疗+断连”策略。',
+      'B线（牺牲与防线）：边打边退的战术体现“用时间换空间”。',
+      'C线（回归队形）：分散的角色在危机中重新合拢。'
+    ], eggs:[
+      '管道与通风井成为“蛇腹般”的场景母题。',
+      '车灯与探照灯用作敌我位置标记。',
+      '对讲机呼号体系更明晰。'
+    ], goofs:[
+      '火焰与烟雾的范围在镜头拼接处略有落差。',
+      '破门后碎片数量在切换间不同（可接受）。'
+    ], quotes:[
+      '“今天必须结束。”（意译）',
+      '“我们退，但不崩。”（意译）',
+      '“你不是一个人。”（意译）'
+    ], bts:[
+      '特效与实拍火并用，现场安全流程严格。',
+      '战术段落以俯拍地图与实景切换保持清晰。',
+      '音乐收束到角色动机主题。']},
+    'S2E9':{ plot:[
+      'A线（切断）：在极限压力下完成“断连”，角色付出身心代价。',
+      'B线（修复）：社会层面的“正常化”暂时回归。',
+      'C线（余波）：告一段落的庆典与不安的天际线同框。'
+    ], eggs:[
+      '舞会/庆典与阴云天并置，制造甜与苦的并行。',
+      '服化回归明快色系象征“正常”。',
+      '镜头最后的天际线作为“巨影”的暗示。'
+    ], goofs:[
+      '舞会现场人群密度在不同角度有差异。',
+      '窗外天气与镜内灯光在白平衡上有轻微偏差。'
+    ], quotes:[
+      '“终于能跳一支完整的舞。”（意译）',
+      '“我们会看着天空，但也会继续生活。”（意译）',
+      '“不是尾声，只是下一章前的暂停。”（意译）'
+    ], bts:[
+      '终章以“日常”包装“创伤后”，避免虚假的大团圆。',
+      '摄影降低噪点与颗粒，赋予“平和感”。',
+      '最后一个镜头完成与第三季的桥接。']},
+
+    // ————— 第3季（每集） —————
+    'S3E1':{ plot:[
+      'A线（夏日与噪声）：商场成为新社交中心；电台干扰提示“他处的广播”。',
+      'B线（感情与成长）：情感关系进入磨合期，友谊的边界重新划分。',
+      'C线（地底的秘密）：冷战余波以地下工程的方式回潮。'
+    ], eggs:[
+      '霓虹与复古商标构成视觉盛宴，亦讽刺消费主义。',
+      '电台密码首度出现，为后续“破译小队”埋钩。',
+      '暑期的节庆道具与色彩对比“阴影”入侵。'
+    ], goofs:[
+      '商场营业时间与人流在个别镜头的连续性轻微失配。',
+      '广播噪声的来源定位现实中更复杂，剧中做了简化。'
+    ], quotes:[
+      '“成长不等于分开，但一定会改变我们。”（意译）',
+      '“密码不会自己解开。”（意译）',
+      '“商场只是在更深的东西上面盖了一层亮皮。”（意译）'
+    ], bts:[
+      '搭建大体量商场布景并与实景混拍。',
+      '色彩管理转向更饱和的夏日调性。',
+      '配乐加入更明显的节拍元素与合成贝斯。']},
+    'S3E2':{ plot:[
+      'A线（破译）：无线电密码与外语线索带来方向。',
+      'B线（奇怪的失踪/行为）：人群中的“走神”提示群体性控制。',
+      'C线（家庭与工作）：暑期工与家务线展现生活一面。'
+    ], eggs:[
+      '密码文本中的文化参照被观众热烈“二次解谜”。',
+      '商场后巷与投货区作为“现实的地下”。',
+      '风向标、气球等被用作“注意力指向”道具。'
+    ], goofs:[
+      '密码广播的循环周期与解密所需时间的逻辑被压缩。',
+      '监控盲区的分布在场景切换中略有改动（布景所需）。'
+    ], quotes:[
+      '“语言是门，也可能是锁。”（意译）',
+      '“我们跟着声音走。”（意译）',
+      '“越明亮的地方，影子越长。”（意译）'
+    ], bts:[
+      '语言学与文化梗被用作破案“工具”。',
+      '多机位手持增加追逐段落的速度感。',
+      '音效在通风井与后场空间做低频强化。']},
+    'S3E3':{ plot:[
+      'A线（潜入与发现）：后场与电梯成为通向“另一层”的入口。',
+      'B线（症状蔓延）：个体开始表现被控制的迹象。',
+      'C线（队伍合流）：不同小队的信息逐渐汇合。'
+    ], eggs:[
+      '货梯长下镜头隐喻“下潜到更深层”。',
+      '制服/徽章细节被粉丝逐帧研究。',
+      '夏日明亮色调与地下冷蓝形成强烈对照。'
+    ], goofs:[
+      '电梯速度与深度与现实标准不符（戏剧化处理）。',
+      '地图中设施相对位置在不同镜头略变。'
+    ], quotes:[
+      '“如果地下有城市，我们就去逛逛。”（意译）',
+      '“他不是他。”（意译）',
+      '“我们需要把线连起来。”（意译）'
+    ], bts:[
+      '地下设施以实景搭建与 CGI 延伸相结合。',
+      '角色装束带有鲜明职业身份符号，便于观众识别。',
+      '节奏更偏向冒险/动作。']},
+    'S3E4':{ plot:[
+      'A线（感染显形）：“被接管”的人群出现同步异常。',
+      'B线（样本与证据）：化学与生物样本提供对敌理解。',
+      'C线（反向潜入）：与其防守不如“进攻地心”。'
+    ], eggs:[
+      '玻璃与镜面反射继续作为“另一个我”的符号。',
+      '化学器材与校内实验室被功能化。',
+      '广播/电台再次承担“他处声音”的桥梁。'
+    ], goofs:[
+      '样本的反应速度在现实中可能更慢，剧中加速以适应叙事。',
+      '制服编号与镜头顺序间有小幅错位（剪辑合理化）。'
+    ], quotes:[
+      '“不是每个敌人会咆哮，有的在你身体里低语。”（意译）',
+      '“我们往下走。”（意译）',
+      '“样本会告诉我们它的恐惧。”（意译）'
+    ], bts:[
+      '体液/肉块特效大量使用硅胶与黏着材质增强“触感”。',
+      '动作/实验两条线平行交替。',
+      '音乐临时静音策略用于制造“心跳段落”。']},
+    'S3E5':{ plot:[
+      'A线（追逐全面升级）：被控制者集群化，追逐覆盖公共空间。',
+      'B线（地下深处）：工程设备揭示“门”的新形态。',
+      'C线（情感压力）：关系在危机中经历真诚时刻。'
+    ], eggs:[
+      '游乐设施/商场装饰在追逐段落被“反功能化”。',
+      '电焊火花与合金门象征“工业化的门”。',
+      '服化汗渍与破损增加“高强度对抗”的真实感。'
+    ], goofs:[
+      '追车路线与道路拓扑在地图上略不严谨（节奏优先）。',
+      '大型设备的声级与对白清晰度平衡属后期选择。'
+    ], quotes:[
+      '“一起，就能比它更大。”（意译）',
+      '“别让恐惧挑拨我们。”（意译）',
+      '“门从来不只一扇。”（意译）'
+    ], bts:[
+      '大场面以群演与后期群体复制结合。',
+      '机械装置以道具与CG混合确保可交互性。',
+      '情感小场景穿插减压。']},
+    'S3E6':{ plot:[
+      'A线（共识形成）：敌人的“集群大脑”理论清晰。',
+      'B线（深入虎穴）：地堡核心首次全貌出现。',
+      'C线（分组奇袭）：多队协同形成“内外夹击”。'
+    ], eggs:[
+      '走廊灯管闪烁节律与威胁接近同步。',
+      '老式终端/仪表板成为视觉记忆点。',
+      '钥匙/代号的仪式化呈现提升仪式感。'
+    ], goofs:[
+      '设施规模与建造周期在现实性上富于戏剧色彩。',
+      '通风井尺寸与负载在少数镜头中略夸张。'
+    ], quotes:[
+      '“我们打的不是一个人，是一个网。”（意译）',
+      '“内线准备好了吗？”（意译）',
+      '“一起倒数。”（意译）'
+    ], bts:[
+      '布景以模块化可重排，适应多场戏。',
+      '动作戏引入更多近身格斗与近景。',
+      '剪辑以平行段落制造“钟表式”紧张。']},
+    'S3E7':{ plot:[
+      'A线（怪物成形）：汇聚的肉体构成“巨影”的地表形态。',
+      'B线（民众风险）：公共安全问题迫使角色做艰难取舍。',
+      'C线（准备终战）：火力与策略清单确认。'
+    ], eggs:[
+      '工厂/仓库空间被“怪物化”。',
+      '风暴云层与闪电配合形成天象级威胁。',
+      '霓虹反射在血肉表面构成诡异质感。'
+    ], goofs:[
+      '生物体积变化的尺度在几个镜位间略不一致（镜头语言选择）。',
+      '市政应急反应速度与现实存在差距（叙事压缩）。'
+    ], quotes:[
+      '“它在长，而且在学。”（意译）',
+      '“别在光里发呆，动起来。”（意译）',
+      '“明天不是任何人的保证。”（意译）'
+    ], bts:[
+      '大量体液/肉块 CG 与实体道具混合。',
+      '雨机与风机让环境更加敌对。',
+      '终战前的静默段落为情感爆发蓄力。']},
+    'S3E8':{ plot:[
+      'A线（商场大决战）：烟火与怪物的对位，公共空间变战场。',
+      'B线（牺牲与离别）：代价清算，成长以告别的方式呈现。',
+      'C线（余烬与迁移）：故事结构准备跨地域展开。'
+    ], eggs:[
+      '烟花的色彩与爆炸节律与配乐对齐，形成视听合奏。',
+      '终端钥匙与双人操作的戏剧张力。',
+      '货架/霓虹标牌参与场面调度。'
+    ], goofs:[
+      '商场导视与空间连接在大规模追逐中略作“瞬移”。',
+      '爆破安全距离与群众分布经过戏剧化处理。'
+    ], quotes:[
+      '“有些人留下，有些人远行。”（意译）',
+      '“我们守住今天的家。”（意译）',
+      '“不要忘记写信。”（意译）'
+    ], bts:[
+      '终章采用多机位与高密度群演，后期整合。',
+      '情感落点以静音处理突出离别重量。',
+      '片尾保留宇宙扩展伏笔。']},
+
+    // ————— 第4季（每集） —————
+    'S4E1':{ plot:[
+      'A线（春寒）：表面恢复的日常被离奇死亡刺穿；“被创伤选中”的逻辑开始显现。',
+      'B线（异地线）：远方角色的归队动机被搭建。',
+      'C线（谜题初现）：钟声与视听错位作为“他来了”的记号。'
+    ], eggs:[
+      '钟表与裂缝成为全季最高频视觉符号。',
+      '恐怖拍法更靠近心理惊悚与超自然。',
+      '受害者的“弱点”与过去经历被线索化。'
+    ], goofs:[
+      '个别空镜中云层移动与时间线对位略不严。',
+      '校园广播的覆盖范围被简化以适应剧情。'
+    ], quotes:[
+      '“不是噩梦，是他在看我。”（意译）',
+      '“我们都在修补自己。”（意译）',
+      '“钟响了。”（意译）'
+    ], bts:[
+      '恐怖段落采用大量实景化妆与拉伸变形。',
+      '音效首度引入“钟声母题”。',
+      '多地域并行的叙事密度明显上升。']},
+    'S4E2':{ plot:[
+      'A线（调查深化）：受害者关联被确认；线索指向旧宅。',
+      'B线（能力与自我）：十一的失控与羞辱感推动她的选择。',
+      'C线（远方的动荡）：外部世界的棋局加剧紧张。'
+    ], eggs:[
+      '旧案与新案叠加，旧宅成为记忆容器。',
+      '报纸剪贴与档案视觉化为“侦探板”。',
+      '镜面与倒影继续加重“内在裂缝”意象。'
+    ], goofs:[
+      '时间线上校车与课后活动安排略有压缩。',
+      '新闻播报口播时间轴与当地时区存在轻微错位。'
+    ], quotes:[
+      '“没有人天生会控制疼痛。”（意译）',
+      '“我们不会让下一个发生。”（意译）',
+      '“家，是你敢承认真相的地方。”（意译）'
+    ], bts:[
+      '旧宅的布景以剥落与湿墙表现年代与阴冷。',
+      '化妆把“疲态与压力”显性化。',
+      '剪辑将三条地域线以节拍对齐。']},
+    'S4E3':{ plot:[
+      'A线（记忆碎片）：关键人物的过往拼图逐渐对齐，恶的起源被隐约勾勒。',
+      'B线（线索交汇）：不同小队的发现开始互证。',
+      'C线（门的新形态）：裂缝出现新的开合方式。'
+    ], eggs:[
+      '楼梯与旋转楼梯的构图象征“下潜记忆”。',
+      '档案照片与闪回蒙太奇互为参照。',
+      '钟声的节律在不同地点同步，提示同一来源。'
+    ], goofs:[
+      '户外阴晴在跨场景时略有不连续。',
+      '墙面裂纹形态在少数镜头间轻微变化（道具替换）。'
+    ], quotes:[
+      '“如果他来自记忆，我们就回去找他。”（意译）',
+      '“每个人都带着一扇门。”（意译）',
+      '“不要把羞耻当枷锁。”（意译）'
+    ], bts:[
+      '回溯段落以不同胶片质感区分时间层。',
+      '美术把裂缝做成“往返可视”的实体。',
+      '配乐在记忆段使用更柔和的合成器铺底。']},
+    'S4E4':{ plot:[
+      'A线（音乐救援）：Max 的“锚歌”建立与现实的临时桥梁，逃离心理陷阱。',
+      'B线（团队追击）：其他线索快速推进，确认敌人作案逻辑。',
+      'C线（归队与拥抱）：情感高潮与生死边缘相抵触。'
+    ], eggs:[
+      '跑步镜头与风向、飘带构成“逆风而行”的视觉符。',
+      '歌单被文本化为“生命之线”。',
+      '石阵与巨树作为“异界”的视觉锚点。'
+    ], goofs:[
+      '个别镜头的地形连续性因多地取景存在差异。',
+      '风速与发丝/衣物摆动在剪辑点略有不一致。'
+    ], quotes:[
+      '“我的脚要继续动下去。”（意译）',
+      '“今天我还在这里。”（意译）',
+      '“音乐把我拉回来了。”（意译）'
+    ], bts:[
+      '跑段采用吊臂与稳定器结合保留面部表演。',
+      '音乐授权与剪辑节拍深度绑定。',
+      '视觉特效与实景风机配合完成“风洞”质感。']},
+    'S4E5':{ plot:[
+      'A线（第三位受害者）：运动场的事件扩大社会恐慌。',
+      'B线（越狱与追击）：异地线进入动作段。',
+      'C线（线索汇聚）：地图上的线越连越密。'
+    ], eggs:[
+      '水面与泳池的回忆被折返引用。',
+      '体育场的扩音系统构成新的声场。',
+      '报纸头版以排版呼应“裂缝”。'
+    ], goofs:[
+      '公共设施的安保反应速度有戏剧化简化。',
+      '跨地域的通话接入与时差处理被弱化。'
+    ], quotes:[
+      '“我们得跑在他前头。”（意译）',
+      '“逃出去不是结束，是开始。”（意译）',
+      '“线已经画出来了。”（意译）'
+    ], bts:[
+      '体育场实景结合群演与 CG 群集。',
+      '追车/追逐段采用多机位以确保连续性。',
+      '音效在户外空间做大动态范围。']},
+    'S4E6':{ plot:[
+      'A线（面纱掀起）：敌人的身份与动机更清楚。',
+      'B线（叙事汇流）：多地故事线彼此提供关键拼图。',
+      'C线（准备进门）：跨界的物理方式被标准化。'
+    ], eggs:[
+      '倒影与镜像并行出现，提示“另一个他”。',
+      '老宅与机构空间的对照更鲜明。',
+      '钟声与电流声频谱被合成叠加。'
+    ], goofs:[
+      '地图/时间标注在极少数镜头里出现轻微误植（后续版本修正）。',
+      '跨地点剪辑导致天气连贯性需要观众“补全”。'
+    ], quotes:[
+      '“名字很重要。”（意译）',
+      '“我们要进去，而且要活着出来。”（意译）',
+      '“把碎片拼好。”（意译）'
+    ], bts:[
+      '身份揭示段落以表演为核心，特效退后。',
+      '多地域线通过音乐主题变体维持统一。',
+      '动作准备段落为终局部署铺路。']},
+    'S4E7':{ plot:[
+      'A线（揭示）：过去与现在对接，恶的来源与路径被讲明。',
+      'B线（背叛与选择）：关键人物作出决定。',
+      'C线（战术定位）：下一步的行动目标确认。'
+    ], eggs:[
+      '名字、数字与手背纹身的符号学。',
+      '走廊长镜与门自动闭合的“实验室感”。',
+      '档案室灰尘与纸张触感强调“被遗忘”。'
+    ], goofs:[
+      '个别回忆段的道具摆位在镜头前后略有改变。',
+      '实验室平面在不同时间层的对齐需要观众自我校准。'
+    ], quotes:[
+      '“不是天生的怪物，是被塑出来的怪物。”（意译）',
+      '“我们都从伤口里学会了走路。”（意译）',
+      '“故事从这里开始也是从这里结束。”（意译）'
+    ], bts:[
+      '揭示段以拼图式剪辑重构因果。',
+      '化妆/造型处理“年龄层”的过渡。',
+      '音乐主题做低速拉伸营造宿命感。']},
+    'S4E8':{ plot:[
+      'A线（风暴前夜）：多人马各就各位，计划分阶段推进。',
+      'B线（心灵准备）：角色写下“如果我不回来”的话。',
+      'C线（敌阵内外）：侦察、渗透与诱敌同步展开。'
+    ], eggs:[
+      '装备清单/地图/绳索等“冒险片道具”齐备。',
+      '临别拥抱的镜头语言呼应第一季的“扣手”。',
+      '钟声以更低频出现，提示“时间不多”。'
+    ], goofs:[
+      '分组行动的无线电覆盖在现实会更困难，剧中做理想化处理。',
+      '黄昏光线在实拍/后期对接处有轻微色温差。'
+    ], quotes:[
+      '“今天轮到我们去找他。”（意译）',
+      '“我准备好了。”（意译）',
+      '“不管发生什么，别松手。”（意译）'
+    ], bts:[
+      '战前宁静段以呼吸声与心跳声设计张力。',
+      '服装转向功能性与层次化。',
+      '多地并行采用滴答声作节拍器。']},
+    'S4E9':{ plot:[
+      'A线（背负与希望）：多线终章并发，胜负之外看的是“我们成了谁”。',
+      'B线（代价清算）：不是所有人都能全身而退，创伤成为共享的现实。',
+      'C线（大门未闭）：宏观层面的裂隙从地下升到地面与天空。'
+    ], eggs:[
+      '吉他/音乐与战斗合奏，文化符号进入史诗。',
+      '地图上的“交叉点”与实景交火点一一对上。',
+      '结尾的天象将下一季的规模感外显。'
+    ], goofs:[
+      '终战的大场面在群演密度与地理拓扑上有理想化处理。',
+      '火焰/烟雾/灰烬的粒子一致性在多镜头拼接中略有差异。'
+    ], quotes:[
+      '“我们打赢的不止一场仗，还有心里的那场。”（意译）',
+      '“有些名字会被我们讲很多年。”（意译）',
+      '“故事没结束，只是我们更坚强了。”（意译）'
+    ], bts:[
+      '终章音乐把多主题并列织入一支“大合唱”。',
+      '特效/实拍/模型三管齐下保证规模感。',
+      '落点回到“社区与重建”，为最终季留白。']}
+  };
+
+  // ====== 渲染与交互（深挖） ======
+  function mdEscape(s){return s.replace(/[\`*_{}\[\]()#+\-.!]/g,'\$&');}
+  function toMarkdown(epKey){
+    const d = DEEP[epKey]; if(!d) return '# 暂无内容';
+    const title = ($(`#episodeCards .card h4:has(span)`)?'': '')
+    return `# ${epKey} 逐集深挖
+
+## 剧情详解
+- ${d.plot.join("
+- ")}
+
+## 彩蛋
+- ${d.eggs.join("
+- ")}
+
+## 错误勘误
+- ${d.goofs.join("
+- ")}
+
+## 台词摘记（意译）
+- ${d.quotes.join("
+- ")}
+
+## 幕后注释
+- ${d.bts.join("
+- ")}
+`; }
+
+  function renderDeepSeason(season){
+    const box = $('#deepList'); box.innerHTML='';
+    const list = DATA.episodes[season]||[];
+    let words=0, cards=0;
+    list.forEach(e=>{
+      const key = e.no; const d = DEEP[key];
+      const el = document.createElement('article'); el.className='card'; el.dataset.id=key;
+      const sections = d? `
+        <details open><summary><strong>剧情详解</strong></summary><div class='stack'><p>${d.plot.map(p=>`• ${p}`).join('</p><p>')}</p></div></details>
+        <details><summary><strong>彩蛋</strong></summary><ul>${d.eggs.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+        <details><summary><strong>错误勘误</strong></summary><ul>${d.goofs.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+        <details><summary><strong>台词摘记（意译）</strong></summary><ul>${d.quotes.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+        <details><summary><strong>幕后注释</strong></summary><ul>${d.bts.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+      ` : `<div class='note'>本集深挖内容尚待补充。</div>`;
+      el.innerHTML = `
+        <div class='flex' style='justify-content:space-between;align-items:flex-start'>
+          <div>
+            <h4 style='margin:0 0 6px'>${e.no} · ${e.title}</h4>
+            <div class='muted small'>${season} 扩展条目 · 分栏：剧情/彩蛋/勘误/台词（意译）/幕后</div>
+          </div>
+          <div class='flex'>
+            <button class='btn fav' title='收藏'>★</button>
+            <button class='btn export-md' data-ep='${key}'>导出 .md</button>
+          </div>
+        </div>
+        ${sections}`;
+      box.appendChild(el); cards++;
+      if(d){ words += (d.plot.join(' ').length + d.eggs.join(' ').length + d.goofs.join(' ').length + d.quotes.join(' ').length + d.bts.join(' ').length); }
+    });
+    $('#deepStats').textContent = `共 ${cards} 集 · 约 ${Math.round(words/2)} 字（粗略估算）`;
+  }
+
+  const deepSel = $('#deepSeason'); const deepSearch = $('#deepSearch');
+  function filterDeep(){
+    const term = deepSearch.value.trim().toLowerCase();
+    $$('#deepList .card').forEach(c=>{
+      const txt = c.innerText.toLowerCase();
+      c.style.display = term && !txt.includes(term)? 'none':'block';
+    });
+  }
+  deepSel.addEventListener('change', e=> renderDeepSeason(e.target.value));
+  deepSearch.addEventListener('input', filterDeep);
+  $('#expandAll').addEventListener('click',()=> $$('#deepList details').forEach(d=> d.open=true));
+  $('#collapseAll').addEventListener('click',()=> $$('#deepList details').forEach(d=> d.open=false));
+  $('#exportSeasonMd').addEventListener('click',()=>{
+    const s = deepSel.value; const list = DATA.episodes[s]||[]; let md=`# ${s} 逐集深挖合集
+`;
+    list.forEach(e=>{ md += `
+
+${toMarkdown(e.no)}`; });
+    const blob = new Blob([md],{type:'text/markdown;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`${s}-deepdive.md`; a.click(); URL.revokeObjectURL(url);
+  });
+
+  document.body.addEventListener('click',e=>{
+    if(e.target.classList.contains('export-md')){
+      const ep = e.target.dataset.ep; const md = toMarkdown(ep);
+      const blob = new Blob([md],{type:'text/markdown;charset=utf-8'});
+      const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`${ep}-deepdive.md`; a.click(); URL.revokeObjectURL(url);
+    }
+  });
+
+  // 初始渲染
+  renderDeepSeason('S1');
+
+  // ====== 扩容：为每集添加「镜头调度分解」「音乐 cue 时间轴」「角色动机变化表」 ======
+  // 为 S1 与 S4 提供手写细化，其余按剧情摘要自动扩展（可继续人工覆盖）。
+  function addDeepExtras(key, extras){
+    if(!DEEP[key]) return; Object.assign(DEEP[key], extras);
+  }
+  // —— 第1季：逐集细化 ——
+  addDeepExtras('S1E1',{block:[
+    '开场走廊长焦+浅景：制造“被注视”感，镜头沿墙面滑行模拟潜伏视点。',
+    '自行车追逐采用低机位跟拍，强调孩童视角与速度感。',
+    '厨房/客厅用门框取景，反复把角色“框住”暗示受限。'],
+    cues:[
+    '序幕：低频 Drone 铺底+断续合成器动机，建立不安氛围（段落级而非精确时间）。',
+    '伙伴相聚：主题动机以更高音区出现，融入温暖和弦。',
+    '消失事件后：贝斯持续音+噪声门，转入冷场。'],
+    mot:[
+    ['Joyce','从焦虑到坚信“电流那头是儿子”','接起电话与灯光反应的桥段'],
+    ['Hopper','从例行公事到产生怀疑','尸体与档案自相矛盾的线索'],
+    ['Mike','从游戏队长到现实行动发起者','组织朋友夜搜与接纳 Eleven']]
+  });
+  addDeepExtras('S1E2',{block:[
+    '灯串特写与手部操作交替，建立“输入/输出”的界面逻辑。',
+    '雨夜外景用顶光与反射增强孤立感。',
+    '十一的视角多采用轻微漂移的手持，区分“他者”视点。'],
+    cues:[
+    '电话干扰：高频嘶声叠加微弱旋律动机。',
+    '墙面字母初成：主题动机以稀疏音符进入。',
+    '结尾不安：Drone 回归并叠加金属摩擦声。'],
+    mot:[
+    ['Joyce','由怀疑转为建设通信协议','字母墙雏形'],
+    ['Mike','建立互信边界','“她不是怪物”的立场'],
+    ['Eleven','在安全—工具化之间挣扎','被保护与被追捕的双重处境']]
+  });
+  addDeepExtras('S1E3',{block:[
+    '泳池段落使用水面反射与俯拍切换，形成“被拖拽”的视觉语法。',
+    '派对内景用狭窄走廊与反门框制造压迫。',
+    '调查线采用文档/报纸的插入镜，推动信息密度。'],
+    cues:[
+    '派对氛围：复古流行曲与环境声混合。',
+    '阴影临近：主旋律减速+低频脉冲。',
+    '发现线索：琶音回到中音区，提示理性回归。'],
+    mot:[
+    ['Nancy','被动目击→主动调查','对失踪事件的负疚转为行动'],
+    ['Hopper','官方线外另辟路径','访问外包与档案']]
+  });
+  addDeepExtras('S1E4',{block:[
+    '字母墙段落采取正反打+灯光节律，模拟“对话”。',
+    '警局与家中交叉剪辑，制造“真相/叙事”的对撞。',
+    '夜外景以窄幅手电光束导引视线。'],
+    cues:[
+    '假象确立：低频持续+稀疏打击。',
+    '字母墙通信：主旋律变体以更明亮音色出现。',
+    '结尾反转：降到近乎静默的悬停。'],
+    mot:[
+    ['Joyce','把直觉制度化为方法','通信协议成形'],
+    ['Hopper','从怀疑转为破格行动','决定硬闯的心理阈值']]
+  });
+  addDeepExtras('S1E5',{block:['课堂—树林对位剪辑，以“科普—实践”双轨推进','实验室内部镜头采用对称构图凸显“制度之门”','追逐段落以地图俯拍+地景切换保持方位清晰'],
+    cues:['课堂解释：轻节拍+明亮和弦','夜搜：低频节律加重','临界点：主题动机短促出现'],
+    mot:[["Mike","从冒险转为对抗","团队防线形成"],["Eleven","力量边界被测试","从工具走向主体"],["Hopper","调查改为潜入","更高风险容忍度"]]
+  });
+  addDeepExtras('S1E6',{block:['森林遭遇采用 POV 与反打制造“看见/被看见”循环','室内追逐以门框连环推进空间节奏','群戏交叉剪辑提升紧迫度'],
+    cues:['狩猎前：环境声主导','冲突中：噪声门+脉冲贝斯','余波：弦乐 Pad 缓解'],
+    mot:[["Nancy","由恐惧转为主动陷阱设计","武器与地形利用"],["Steve","自我形象破裂后承担","保护他人"],["Hopper","证据获取优先级提升","与官方对立升级"]]
+  });
+  addDeepExtras('S1E7',{block:['感官剥夺池以固定机位+主观黑景切换','外部守护以走廊长镜呈现“时间压迫”','撤离段采用手持与摇臂结合'],
+    cues:['入池：低频+心跳拟声','黑水面：空域混响+稀疏音符','归来：主题动机完全体出现'],
+    mot:[["Eleven","自我牺牲倾向与主体意识并存","要求队友信任"],["Mike","从跟随到并肩","承担外部守护"],["Hopper","以人情换取通行","道德边界模糊"]]
+  });
+  addDeepExtras('S1E8',{block:['学堂攻防以平面调度与器材武器化形成趣味','怪物现身采用遮挡与背光保留神秘','终局以大全景交代“代价的空间”'],
+    cues:['组装武器：快速琶音','交锋：低频脉冲+打击序列','尾声：主题动机温柔版'],
+    mot:[["Eleven","选择代价换来切断","自我定位从“工具”到“守护者”],["小队","团结的规则被验证","彼此的角色更清晰"],["Joyce/Hopper","共同作战信任加深","为下一年埋下合作基调"]]
+  });
+
+  // —— 第4季：挑重点细化（其余自动生成，可继续人工覆盖） ——
+  addDeepExtras('S4E4',{block:['跑段采用正面中近景确保情绪可读','石阵空间用远中近三层景深引导路线','陷阱空间的斜角镜强化失衡感'],
+    cues:['进入陷阱：钟声母题+低频 Drone','锚歌进入：主题动机被插入并与歌曲节拍对齐','脱险：混响缩短回到现实声场'],
+    mot:[["Max","从放弃倾向转为主动求生","锚歌与朋友支持"],["Lucas","弥补沟通破裂","追随并守护"],["团队","确立“音乐=临时盾牌”的共识","策略层升级"]]
+  });
+  addDeepExtras('S4E9',{block:['多地域并行用色与音轨分层避免信息崩溃','高潮战斗加入航拍与大全景显示规模','告别段落以静默长镜压缩时间感'],
+    cues:['战前部署：节拍器式滴答','合奏段：吉他动机+主旋律并行','尾声：主题减速至几近停滞'],
+    mot:[["Eleven","力量与选择的统一","不以复仇为终点"],["小队","用分工换取整体胜率","各自承担风险"],["群像","承认创伤并组织重建","为 S5 留下伦理命题"]]
+  });
+
+  // —— 其余（S2,S3）自动扩展：如无手写，就从剧情要点生成骨架 ——
+  Object.keys(DEEP).forEach(k=>{
+    const d=DEEP[k]; if(!d) return; if(!d.block&&d.plot){ d.block = d.plot.slice(0,3).map((p,i)=>`基于剧情线${'ABC'[i]||''}的场面调度：以走位/门框/景深确保方位清晰——${p}`); }
+    if(!d.cues&&d.plot){ d.cues = [ '段落级配乐提示：从环境声过渡到低频 Drone','主题动机在转折处出现以统一情绪','动作段采用更强脉冲与打击序列' ]; }
+    if(!d.mot&&d.plot){ d.mot = [ ['主角群','从信息不足到策略一致','以地图/电台/线索板统一认知'], ['反派/威胁','由隐形转为显形','通过受害者轨迹/环境异常外显'] ]; }
+  });
+
+  // 渲染：将新增三栏插入到每集卡片
+  const sectionTitles = {
+    zh: { block:'镜头调度分解', cues:'音乐 cue 时间轴（段落级）', mot:'角色动机变化表' },
+    en: { block:'Blocking & Staging', cues:'Music Cues (section-level)', mot:'Motivation Shift Table' }
+  };
+  // 修改渲染函数：在 details 之后插入三块
+  const _renderDeepSeason = renderDeepSeason;
+  renderDeepSeason = function(season){
+    _renderDeepSeason(season); // 先渲染原有
+    $$('#deepList .card').forEach(card=>{
+      const id = card.dataset.id; const d = DEEP[id]; if(!d) return;
+      const ins = document.createElement('div');
+      const motRows = (d.mot||[]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class='muted small'>${r[2]||''}</td></tr>`).join('');
+      ins.innerHTML = `
+        <details><summary><strong data-i18n-s=block>${sectionTitles.zh.block}</strong></summary><ul>${(d.block||[]).map(x=>`<li>${x}</li>`).join('')}</ul></details>
+        <details><summary><strong data-i18n-s=cues>${sectionTitles.zh.cues}</strong></summary><ul>${(d.cues||[]).map(x=>`<li>${x}</li>`).join('')}</ul></details>
+        <details><summary><strong data-i18n-s=mot>${sectionTitles.zh.mot}</strong></summary><div class='note'><table class='table'><thead><tr><th>角色</th><th>转变</th><th>证据点</th></tr></thead><tbody>${motRows}</tbody></table></div></details>`;
+      card.appendChild(ins);
+    });
+  }
+  renderDeepSeason(deepSel.value||'S1');
+
+  // ====== 整站导出（.html） ======
+  $('#exportSite').addEventListener('click',()=>{
+    const html = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
+    const blob = new Blob([html],{type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='stranger-things-fansite.html'; a.click(); URL.revokeObjectURL(url);
+  });
+
+  // ====== 简易双语切换（UI级） ======
+  const I18N = {
+    nav:{ zh:{intro:'简介',quick:'新手入坑',seasons:'季节总览',chars:'角色图鉴',ant:'反派与生物',places:'重要地点',time:'时间线',eps:'每集指南',music:'音乐',behind:'幕后制作',awards:'奖项与数据',trivia:'彩蛋冷知识',theory:'粉丝理论',res:'参考资料'},
+          en:{intro:'Intro',quick:'New to the show',seasons:'Seasons',chars:'Characters',ant:'Antagonists',places:'Locations',time:'Timeline',eps:'Episodes',music:'Music',behind:'Behind the Scenes',awards:'Awards & Stats',trivia:'Trivia',theory:'Fan Theories',res:'References'} },
+    labels:{ zh:{ searchPh:'在全站搜索角色/集数/关键词（例如：Vecna / Starcourt / Kate Bush）', clear:'清空', fav:'我的收藏', exportSite:'导出整站 .html' },
+            en:{ searchPh:'Search site (e.g., Vecna / Starcourt / Kate Bush)', clear:'Clear', fav:'My Favorites', exportSite:'Export site .html' } },
+    sections: sectionTitles
+  };
+  function applyLang(lang){
+    document.documentElement.lang = (lang==='en'?'en':'zh-CN');
+    document.body.classList.toggle('lang-en', lang==='en');
+    // 更新导航
+    const map = I18N.nav[lang];
+    const navMap = {
+      '#intro':map.intro,'#quickstart':map.quick,'#seasons':map.seasons,'#characters':map.chars,'#antagonists':map.ant,'#places':map.places,'#timeline':map.time,'#episodes':map.eps,'#music':map.music,'#behind':map.behind,'#awards':map.awards,'#trivia':map.trivia,'#theories':map.theory,'#resources':map.res
+    };
+    $$('nav a').forEach(a=>{ const t = navMap[a.getAttribute('href')]; if(t) a.textContent = t; });
+    // 工具条
+    q.placeholder = I18N.labels[lang].searchPh; $('#clearBtn').textContent = I18N.labels[lang].clear; $('#favBtn').firstChild.textContent = (lang==='en'?'My Favorites ':'我的收藏 ');
+    $('#exportSite').textContent = I18N.labels[lang].exportSite;
+    // 深挖小节标题
+    $$('[data-i18n-s=block]').forEach(el=> el.textContent = I18N.sections[lang].block);
+    $$('[data-i18n-s=cues]').forEach(el=> el.textContent = I18N.sections[lang].cues);
+    $$('[data-i18n-s=mot]').forEach(el=> el.textContent = I18N.sections[lang].mot);
+  }
+  const langSel = $('#langSel'); langSel.addEventListener('change', e=> applyLang(e.target.value));
+  applyLang('zh');
+
+</script>
+</body>
+</html>
